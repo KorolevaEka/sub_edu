@@ -41,6 +41,127 @@ const demos=[
 [1,'Baze podataka','Ključevi i upiti',[
 ['Šta jednoznačno identifikuje red u tabeli i ne dozvoljava NULL?','Primarni ključ'],['Šta povezuje red sa ključem u referenciranoj tabeli?','Strani ključ'],['Koja SQL naredba služi za čitanje podataka?','SELECT']]]]
 const state=JSON.parse(localStorage.getItem('ucionica1')||'{"topics":[],"scores":{}}')
+const lessons=[
+['Predmet i zadaci psihologije',
+'Psihologija proučava psihički život. Razlikuj ono što vidiš od onoga što osoba doživljava. Učenik se smiješi, ali samo on može reći da li osjeća radost ili nelagodu.',
+`Šta bilježiš kada brojiš osmijehe učenika?|Spoljašnje ponašanje|Osmijeh može vidjeti i druga osoba.
+Kako saznaješ da te je strah pred ispit?|Neposredno iskustvo|Sopstveni doživljaj poznaješ iznutra.
+Koji zadatak ima istraživač koji pita zašto zaboravljamo?|Teorijski zadatak|Traži objašnjenje i zakonitosti.
+Koji zadatak ostvaruje nastavnik kada koristi saznanja o pamćenju za planiranje nastave?|Praktični zadatak|Znanje primjenjuje u učionici.
+Kako zajedno nazivamo intelektualne, emocionalne i konativne procese?|Psihički procesi|Mišljenje, osjećanje i htijenje su primjeri.
+Gdje spadaju navike, sposobnosti i interesovanja?|Psihičke osobine|To su relativno trajne odlike osobe.
+Ko je 1879. osnovao prvu laboratoriju za eksperimentalnu psihologiju?|Vunt|Psihologija se ranije izučavala u okviru filozofije i drugih nauka.
+U koju grupu spadaju opšta, razvojna i socijalna psihologija?|Teorijske discipline|Na šemi su tu i fiziološka psihologija i psihometrija.
+Gdje spadaju pedagoška, klinička i psihologija rada?|Primijenjene discipline|Bave se konkretnim oblastima života.
+Koja paradigma u središte stavlja ponašanje koje se može posmatrati?|Bihejviorizam|Razlikuj ga od geštaltističkih teorija koje naglašavaju cjelinu.`],
+['Metode i tehnike psiholoških istraživanja',
+'Prvo odredi problem, napravi plan i izaberi postupke. Zatim sprovedi istraživanje, obradi i protumači rezultate. Metoda određuje kako organizuješ istraživanje, a tehnika kako prikupljaš ili obrađuješ podatke.',
+`Istraživač namjerno mijenja osvjetljenje i mjeri broj grešaka. Koja je metoda?|Eksperiment|Namjerno mijenjanje uslova pomaže ispitivanju uzroka.
+Šta je osvjetljenje koje istraživač mijenja?|Nezavisna promjenljiva|To je uslov koji istraživač kontroliše.
+Šta predstavlja izmjereni broj grešaka?|Zavisna promjenljiva|To je ishod čiju promjenu pratimo.
+Nastavnica po planu bilježi javljanje na času bez mijenjanja uslova. Koja je metoda?|Sistematsko posmatranje|Ima cilj i plan, ali nema intervencije.
+Učenici pismeno odgovaraju na niz otvorenih i zatvorenih pitanja. Šta koriste?|Upitnik|Otvoreno pitanje dopušta svoj odgovor, zatvoreno nudi izbor.
+Istraživač usmeno postavlja pripremljena pitanja. Koju tehniku koristi?|Intervju|Može biti standardizovan ili nestandardizovan.
+Ocijeni zadovoljstvo od 1 do 5. Koja je ovo tehnika?|Skala procjene|Ovdje je skala numerička. Može biti i grafička.
+Članovi odjeljenja biraju s kim bi radili u paru. Čime ispitujemo odnose u grupi?|Sociometrijski postupak|Posmatramo veze među članovima.
+Ispitanik tumači nejasnu sliku. Koje tehnike to traže?|Projektivne tehnike|Materijal dopušta različita tumačenja.
+Koji mjerni instrument čini niz pažljivo odabranih zadataka?|Test|Važni su valjanost, pouzdanost, osjetljivost i objektivnost.
+Koja osobina pokazuje da test mjeri ono što treba da mjeri?|Validnost|Drugi naziv je valjanost.
+Koja osobina testa znači dosljednost rezultata u istim uslovima?|Pouzdanost|Dosljedan test ipak može mjeriti pogrešnu osobinu.`],
+['Organske osnove psihičkog života',
+'Kad ugledaš olovku i posegneš za njom, receptori primaju draž, nervni sistem obrađuje informacije, a mišići izvode pokret. Nervni sistem tako povezuje organizam sa sredinom i usklađuje rad organa.',
+`Ko registruje promjene u tijelu ili okolini?|Receptori|Dijele se na eksteroceptore, interoceptore i proprioceptore.
+Kako zajedno nazivamo mišiće i žlijezde koji izvršavaju odgovor?|Efektori|Mišići omogućavaju pokret, a žlijezde sa unutrašnjim lučenjem luče hormone.
+Kako se zove nervna ćelija?|Neuron|Njegove osnovne osobine su osjetljivost i sprovodljivost.
+Šta čine mozak i kičmena moždina?|Centralni nervni sistem|Skraćeno CNS.
+Šta povezuje CNS sa periferijom tijela?|Periferni nervni sistem|Uključuje senzitivna i motorna vlakna.
+Koja vlakna prenose informacije od receptora ka CNS-u?|Senzitivna vlakna|Donose informacije o dražima.
+Koja vlakna prenose naredbu od CNS-a ka mišiću?|Motorna vlakna|Njima signal odlazi ka izvršiocu.
+Koji receptori daju informacije o položaju ruke i kada je ne vidiš?|Proprioceptori|Registruju položaj i kretanje dijelova tijela.
+Kako se zove razvoj vrste?|Filogenetski razvoj|Za čovjeka se u lekciji izdvajaju rad, društveni život i govor.
+Kako se zove razvoj pojedinca od djetinjstva do starosti?|Ontogenetski razvoj|Pratimo promjene tokom jednog života.
+Koje shvatanje naglašava nasljeđe?|Nativizam|Nasuprot tome, empirizam naglašava iskustvo.
+Koje shvatanje povezuje nasljeđe, sredinu i aktivnost pojedinca?|Interakcionizam|Činioci djeluju zajedno.`],
+['Učenje i transfer učenja',
+'Učenje je relativno trajna promjena ponašanja koja nastaje kroz aktivnost. Vježbanje poteza olovkom je motorno učenje, a usvajanje stručnih naziva verbalno. Transfer pokazuje kako ranije učenje utiče na novi zadatak.',
+`Rad štampača sve manje privlači pažnju dok se isti zvuk ponavlja. Šta je to?|Habituacija|Reakcija na ponavljanu draž slabi.
+Poslije jakog praska reaguješ i na tihe zvuke. Kako se zove pojačana osjetljivost?|Senzitizacija|Reakcija postaje jača.
+Zvuk koji je često prethodio hrani sada sam izaziva lučenje pljuvačke. Koji je oblik učenja?|Klasično uslovljavanje|Zvuk je povezan sa hranom.
+Isprobavaš različite postavke štampe dok jedna ne uspije. Kako učiš?|Učenje putem pokušaja i pogreške|Prema zakonu efekta uspješne reakcije se češće ponavljaju.
+Odjednom shvatiš odnos dijelova slagalice i isto rješenje koristiš na sličnoj slici. Kako učiš?|Učenje uviđanjem|Rješenje dolazi naglo i pogrešni pokušaji se ne ponavljaju.
+Gledaš nastavnika i ponavljaš isti potez četkicom. Kako se zove taj oblik učenja po modelu?|Imitacija|Socijalno učenje obuhvata i identifikaciju i učenje socijalnih uloga.
+Poznavanje jednog grafičkog programa olakšava rad u drugom. Koji je transfer?|Pozitivan transfer|Prethodno učenje pomaže.
+Stara prečica izaziva greške u novom programu. Koji je transfer?|Negativan transfer|Prethodno učenje otežava novu aktivnost.
+Učenje pjesme nije uticalo na brzinu crtanja. Koji je transfer?|Nulti transfer|Nema primjetnog uticaja.
+Koja teorija objašnjava transfer istim dijelovima dva zadatka?|Teorija identičnih elemenata|Primjer su iste komande u dva programa.
+Koja teorija objašnjava primjenu opšteg pravila u novim situacijama?|Teorija generalizacije|Prenosi se izdvojeno načelo.`],
+['Pamćenje i zaboravljanje',
+'Pamćenje je zadržavanje naučenog. Prepoznati tačan odgovor među ponuđenima i samostalno ga obnoviti nisu isti zadaci. Pokušaj prvo odgovoriti bez gledanja, pa tek onda okreni karticu.',
+`Među četiri logotipa prepoznaješ onaj koji si juče vidjela. Šta pokazuješ?|Rekognicija|Drugi naziv je prepoznavanje.
+Crtaš jučerašnji logotip iz glave. Koji je to oblik pamćenja?|Reprodukcija|Obnavljaš sadržaj bez ponuđenog uzora.
+Prvi put ti treba deset ponavljanja, a drugi put samo četiri. Šta pokazuje razlika?|Ušteda pri ponovnom učenju|Ranije učenje smanjilo je potreban trud.
+Koji sistem nakratko zadržava mnoštvo čulnih utisaka?|Senzorno pamćenje|Većina utisaka brzo nestaje.
+Koji sistem prema prezentaciji čuva oko 7 ± 2 elementa tokom 10 do 20 sekundi?|Kratkoročno pamćenje|To su okvirne vrijednosti iz gradiva. Pažnja bira informacije.
+Koji sistem omogućava da se sjetiš događaja iz djetinjstva?|Dugoročno pamćenje|Povezivanje gradiva sa značenjem olakšava zadržavanje.
+Ko je naglašavao da sjećanje rekonstruišemo prema sačuvanom smislu događaja?|Bartlet|Često pamtimo opšti utisak bolje od detalja.
+Koja kriva prikazuje opadanje zadržavanja naučenog tokom vremena?|Ebinghausova kriva|Zaboravljanje je obično najbrže na početku.
+Koja teorija objašnjava zaboravljanje nekorišćenjem sadržaja?|Teorija slabljenja traga|Trag vremenom slabi.
+Koja teorija naglašava međusobno ometanje sadržaja?|Teorija interferencije|Razlikuj smjer ometanja.
+Nova lozinka otežava prisjećanje stare. Koja je inhibicija?|Retroaktivna inhibicija|Novo ometa staro.
+Stara lozinka ti pada na pamet umjesto nove. Koja je inhibicija?|Proaktivna inhibicija|Staro ometa novo.`]
+].map(([title,intro,rows])=>({title,intro,questions:rows.split('\n').map(line=>line.split('|'))}))
+// Keep existing local topic IDs stable across upgrades.
+if(!state.psychology){
+ const move=id=>+id>=demos.length?+id+lessons.length:+id
+ state.scores=Object.fromEntries(Object.entries(state.scores).map(([id,v])=>[move(id),v]))
+ if(state.last!=null)state.last=move(state.last)
+ state.psychology=true
+}
+const firstLesson=demos.length
+for(const l of lessons)demos.push([0,'Psihologija',l.title,l.questions])
+function workshop(id){
+ const lesson=lessons[id-firstLesson], queue=shuffle(lesson.questions)
+ let done=0
+ function round(){
+ const group=queue.splice(0,queue.length===5?3:4)
+ if(!group.length){
+ show('<section class="panel"><h2>Bravo! Svih '+done+' parova je povezano.</h2><button class="dark" onclick="topic('+id+')">Nazad na temu</button></section>')
+ return
+ }
+ const choices=shuffle(group)
+ show(back('topic('+id+')',lesson.title)+'<section class="panel"><small>Poveži parove · <span id="meter"></span></small><progress></progress><h2 id="prompt"></h2><div class="wrap">'+choices.map(x=>'<button class="tile">'+esc(x[1])+'</button>').join('')+'<button id="hint">Pomoć</button></div><p role="status" id="feedback"></p><button class="dark" id="go" hidden>Dalje →</button></section>')
+ const get=k=>app.querySelector(k), feedback=get('#feedback'), go=get('#go'), hint=get('#hint')
+ const buttons=[...app.querySelectorAll('.tile')]
+ function refresh(){
+ get('progress').max=lesson.questions.length;get('progress').value=done
+ get('#meter').textContent=done+' / '+lesson.questions.length
+ }
+ function ask(){
+ refresh()
+ go.hidden=true;hint.hidden=false;feedback.textContent=''
+ get('#prompt').textContent=group[0][0]
+ hint.onclick=()=>feedback.textContent=group[0][2]
+ buttons.forEach(b=>b.classList.remove('bad'))
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ if(!go.hidden)return
+ if(choices[i]!==group[0]){
+ b.classList.add('bad');feedback.textContent='Pokušaj ponovo. '+choices[i][1]+' — '+choices[i][2];return
+ }
+ b.classList.add('good');b.disabled=true;done++;refresh()
+ feedback.textContent='Tačno! '+group.shift()[2]
+ hint.hidden=true;go.hidden=false
+ go.onclick=group.length?ask:round
+ })
+ ask()
+ }
+ round()
+}
+function exam(){
+ const pool=lessons.flatMap(l=>shuffle(l.questions).slice(0,3))
+ start('exam',2,shuffle(pool))
+}
+
 const topics=demos.concat(state.topics)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function save(){localStorage.setItem('ucionica1',JSON.stringify(state))}
@@ -64,7 +185,7 @@ const count=(s)=>new Set(topics.filter(t=>t[0]===s).map(t=>t[1])).size
 function tile(i,title,desc,fn,icon='→'){return `<button class="tile" onclick="${fn}"><span class="icon" style="background:${colors[i]}">${icon}</span><span>${esc(title)}<small>${esc(desc)}</small></span>›</button>`}
 function list(ids){return ids.map(id=>{
  const [s,p,t,q]=topics[id]
- return tile(s,t,p+' · '+q.length+' kartica'+(state.scores[id]?' · Rezultat '+state.scores[id]:'')+(id<demos.length?' · Primer':''),'topic('+id+')',s?'&lt;/&gt;':'Aa')
+ return tile(s,t,p+' · '+'Kartice · '+q.length+(state.scores[id]?' · Rezultat '+state.scores[id]:'')+(id<firstLesson?' · Primer':''),'topic('+id+')',s?'&lt;/&gt;':'Aa')
 }).join('')}
 function home(){
  let ids=topics.map((_,i)=>i).reverse()
@@ -76,27 +197,32 @@ function school(s,subject){
  const subjects=[...new Set(ids.map(i=>topics[i][1]))]
  const selected=subjects[subject]
  show((selected?back('school('+s+')',names[s]):back('home()'))+'<h1>'+esc(selected||names[s])+'</h1><p>'+(selected?'Teme':'Predmeti')+'</p>'+
+ (s===0&&selected==='Psihologija'?tile(0,'Zajednički ispit','15 pitanja · po 3 iz svake lekcije','exam()','★'):'')+
  (selected?list(ids.filter(i=>topics[i][1]===selected)):subjects.map((p,j)=>tile(s,p,'Teme · '+ids.filter(i=>topics[i][1]===p).length,'school('+s+','+j+')',j+1)).join(''))+
  `<button onclick="add(${s},${subject})">＋ Dodaj temu</button>`)
 }
 function subjectId(s,p){return [...new Set(topics.filter(t=>t[0]===s).map(t=>t[1]))].indexOf(p)}
 function topic(id){
  const [s,p,t,q]=topics[id]
+ const lesson=lessons[id-firstLesson]
  state.last=id;save()
  show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1><p>Broj kartica · '+q.length+'</p>'+
+ (lesson?'<section class="panel">'+esc(lesson.intro)+'</section>'+tile(0,'Poveži parove','Pronađi pojam za svaki primjer. Ako zapneš, otvori pomoć.','workshop('+id+')','↔'):'')+
  ['Kartice','Probni test','Simulacija ispita'].map((m,j)=>tile(s,m,['Okreni karticu i označi šta želiš da ponoviš.','Odmah vidi tačan odgovor i objašnjenje.','Rezultat i rešenja vidiš na kraju.'][j],'start('+id+','+j+')',j+1)).join(''))
 }
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function start(id,mode,items){
- const all=topics[id][3],qs=items||shuffle(all),wrong=[]
+ const mixed=id==='exam'
+ const exit=mixed?'school(0,'+subjectId(0,'Psihologija')+')':'topic('+id+')'
+ const all=mixed?lessons.flatMap(l=>l.questions):topics[id][3],qs=items||shuffle(all),wrong=[]
  let pos=0
  function step(){
- const shell=back('topic('+id+')',topics[id][2])+'<section class="panel">'
+ const shell=back(exit,mixed?'Psihologija':topics[id][2])+'<section class="panel">'
  if(pos===qs.length){
  const result=(pos-wrong.length)+' / '+pos
  if(mode&&!items){state.scores[id]=result;save()}
  show(shell+'<h2>'+(wrong.length?'Još malo vežbe!':'Bravo!')+' '+result+'</h2>'+wrong.map(([q,a,e])=>'<p>'+esc(q)+'<br><b>'+esc(a)+'</b> '+esc(e||'')+'</p>').join('')+
- (wrong.length?'<button id="again" class="dark">Ponovi greške</button>':'')+`<button onclick="topic(${id})">Nazad na temu</button></section>`)
+ (wrong.length?'<button id="again" class="dark">Ponovi greške</button>':'')+`<button onclick="${exit}">${mixed?"Nazad na predmet":"Nazad na temu"}</button></section>`)
  if(wrong.length)document.querySelector('#again').onclick=()=>start(id,mode,wrong)
  return
  }
@@ -112,7 +238,7 @@ function start(id,mode,items){
  }
  return
  }
- const options=shuffle([a,...shuffle([...new Set(all.map(x=>x[1]).filter(x=>x!==a))]).slice(0,3)])
+ const options=shuffle([a,...shuffle([...new Set((mixed?lessons.find(l=>l.questions.includes(item)).questions:all).map(x=>x[1]).filter(x=>x!==a))]).slice(0,3)])
  body.innerHTML='<h2>'+esc(q)+'</h2>'+options.map(x=>'<button class="tile">'+esc(x)+'</button>').join('')
  const buttons=body.querySelectorAll('button')
  buttons.forEach((b,i)=>b.onclick=()=>{
